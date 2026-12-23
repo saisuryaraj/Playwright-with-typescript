@@ -26,4 +26,11 @@ test("Verify the title of the page",async ({page})=>{
 })
 
 
+test("verify the page url",async ({page})=>{
 
+    await page.goto("https://universal-testing-platform.vercel.app/");
+    let url:string = await page.url();
+    console.log("URL:" ,url);
+    await expect(page).toHaveURL("https://universal-testing-platform.vercel.app/");
+
+})
